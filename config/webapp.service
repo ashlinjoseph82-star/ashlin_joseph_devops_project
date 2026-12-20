@@ -1,0 +1,16 @@
+[Unit]
+Description=Simple DevOps Web App
+After=network.target
+
+[Service]
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp
+EnvironmentFile=/etc/webapp/app.env
+ExecStart=/usr/bin/python3 /opt/webapp/app.py
+Restart=on-failure
+StandardOutput=append:/var/log/webapp/app.log
+StandardError=append:/var/log/webapp/app.log
+
+[Install]
+WantedBy=multi-user.target
